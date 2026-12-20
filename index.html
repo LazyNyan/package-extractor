@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Unity Package Extractor</title>
+    <title>Unity Package Extractor (Browser)</title>
     <script>
         document.documentElement.dataset.theme = localStorage.getItem('theme')
             ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
@@ -28,22 +28,20 @@
 <body>
     <header class="masthead">
         <div>
-            <h1 data-lang="title">Package Extractor</h1>
-            <p class="lede" data-lang="description">Open a .unitypackage in your browser, check what is inside, and
-                take out only what you need. Nothing is uploaded.</p>
+            <h1 data-lang="title">Unity Package Extractor</h1>
+            <p class="lede" data-lang="description">Extract textures models and more from .unitypackage files directly
+                in your browser, yknow the deal.</p>
         </div>
         <nav class="masthead-links" aria-label="Project">
-            <a href="https://github.com/peraperavrc/package-extractor" target="_blank" rel="noopener">GitHub</a>
-            <a href="https://x.com/peraperavrc" target="_blank" rel="noopener">Original by @peraperavrc</a>
-            <button type="button" id="themeToggle" class="text-button" aria-pressed="false">Dark mode</button>
+            <button type="button" id="themeToggle" class="text-button" aria-pressed="false">Toggle dark theme</button>
         </nav>
     </header>
 
     <main>
         <input type="file" id="fileInput" class="visually-hidden" accept=".unitypackage">
         <label id="dropZone" class="drop-zone" for="fileInput">
-            <span class="drop-title" data-lang="dropZone">Drop a .unitypackage here, or click to choose one</span>
-            <span class="drop-hint" data-lang="dropHint">Files are read on this device only.</span>
+            <span class="drop-title" data-lang="dropZone">Drag &amp; drop a .unitypackage here</span>
+            <span class="drop-hint" data-lang="dropHint">or click to choose one</span>
         </label>
 
         <div id="status" class="status" role="status" aria-live="polite" hidden>
@@ -62,15 +60,15 @@
                     <legend class="visually-hidden" data-lang="viewOptions">View options</legend>
                     <label><input type="checkbox" id="categorizeByExtension" checked> <span
                             data-lang="categorizeByExtension">Group by file type</span></label>
-                    <label><input type="checkbox" id="showGallery" checked> <span data-lang="showGallery">Images
-                            as gallery</span></label>
+                    <label><input type="checkbox" id="showGallery" checked> <span data-lang="showGallery">Gallery
+                            view for images</span></label>
                     <label><input type="checkbox" id="checkerboardBg" checked> <span
                             data-lang="checkerboardBg">Transparency grid</span></label>
                 </fieldset>
                 <fieldset class="options">
                     <legend class="visually-hidden" data-lang="downloadOptions">Download options</legend>
                     <label><input type="checkbox" id="includeMeta" checked> <span data-lang="includeMeta">Include
-                            .meta files in ZIP</span></label>
+                            meta files in ZIP</span></label>
                     <label><input type="checkbox" id="maintainStructure" checked> <span
                             data-lang="maintainStructure">Keep folders in ZIP</span></label>
                 </fieldset>
@@ -84,7 +82,7 @@
                             <option value="size_asc" data-lang="sortSizeAsc">Size (smallest)</option>
                         </select>
                     </label>
-                    <button type="button" id="downloadAllBtn" data-lang="downloadAll">Download all (ZIP)</button>
+                    <button type="button" id="downloadAllBtn" data-lang="downloadAll">Download all as ZIP</button>
                 </div>
             </div>
 
@@ -107,8 +105,10 @@
     <div id="selectionBar" class="selection-bar" hidden>
         <span id="selectionCount"></span>
         <div class="selection-actions">
-            <button type="button" id="clearSelectionBtn" class="quiet" data-lang="clearSelection">Clear</button>
-            <button type="button" id="downloadSelectedBtn" class="quiet" data-lang="downloadSelected">ZIP</button>
+            <button type="button" id="clearSelectionBtn" class="quiet" data-lang="clearSelection">Clear
+                selection</button>
+            <button type="button" id="downloadSelectedBtn" class="quiet" data-lang="downloadSelected">Download
+                .ZIP</button>
             <button type="button" id="exportPackageBtn" class="primary" data-lang="exportPackage">Export
                 .unitypackage</button>
         </div>
@@ -120,9 +120,17 @@
             <button type="button" id="previewClose" class="text-button" data-lang="close">Close</button>
         </div>
         <div id="previewStage" class="preview-stage"></div>
-        <p id="previewNote" class="preview-note" data-lang="previewNote">Drag to orbit, scroll to zoom, right-drag
-            to pan. Textures are matched by file name from this package.</p>
+        <p id="previewNote" class="preview-note" data-lang="previewNote">Textures matched by file name - Controls: Drag
+            to orbit,
+            scroll to zoom, and right-drag to pan</p>
     </dialog>
 </body>
+<footer>
+    <nav class="" aria-label="Project">
+        <p class="footer-attr">Original by @peraperavrc</p>
+        <a href="https://github.com/LazyNyan/package-extractor" class="text-button footer-attr" target="_blank"
+            rel="noopener">Source Code</a>
+    </nav>
+</footer>
 
 </html>

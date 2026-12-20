@@ -7,13 +7,13 @@
     --accent: #b23f18;
     --on-accent: #ffffff;
     --accent-wash: color-mix(in srgb, var(--accent) 12%, var(--surface));
-    --check-a: #e6e1d5;
-    --check-b: #fbfaf6;
+    --check-a: #2e2a23;
+    --check-b: #3a352d;
     --bar: var(--ink);
     --bar-ink: var(--paper);
 
-    --radius-control: 4px;
-    --radius-box: 8px;
+    --radius-control: 12px;
+    --radius-box: 6px;
     /* System fonts only: a local-only tool shouldn't request third-party fonts. */
     --font: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, "Malgun Gothic", sans-serif;
     --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
@@ -41,13 +41,54 @@
     box-sizing: border-box;
 }
 
+/* Header */
+.masthead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+    text-align: center;
+    border-bottom: 2px solid var(--ink);
+}
+
+.masthead-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 16px;
+    flex-wrap: wrap;
+    color: var(--ink-2);
+}
+
 body {
     margin: 0 auto;
     max-width: 1120px;
+    min-height: 100vh;
     padding: 32px 24px 120px;
     background: var(--paper);
     color: var(--ink);
     font: 15px/1.5 var(--font);
+    display: flex;
+    flex-direction: column;
+}
+
+main {
+    flex: 1;
+    padding-top: 28px;
+}
+
+footer {
+    border-top: 2px solid var(--ink);
+    align-items: center;
+    gap: 12px;
+    padding-top: 24px;
+    text-align: center;
+}
+
+.footer-attr {
+    text-align: center;
+    color: var(--ink-2);
 }
 
 a {
@@ -166,17 +207,6 @@ select {
     background: var(--surface);
 }
 
-/* Header */
-.masthead {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding-bottom: 24px;
-    text-align: center;
-    border-bottom: 2px solid var(--ink);
-}
-
 h1 {
     font-size: 1.9rem;
     line-height: 1.15;
@@ -189,25 +219,12 @@ h1 {
     color: var(--ink-2);
 }
 
-.masthead-links {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 4px 16px;
-    flex-wrap: wrap;
-    color: var(--ink-2);
-}
-
 .masthead-links .text-button {
     color: var(--ink-2);
 }
 
 .masthead-links .text-button[aria-pressed="true"] {
     color: var(--ink);
-}
-
-main {
-    padding-top: 28px;
 }
 
 /* Drop zone */
