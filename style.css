@@ -1,336 +1,702 @@
 :root {
-    --primary-color: #007AFF;
-    /* iOS Blue */
-    --primary-hover: #0056b3;
-    --background-color: #f2f2f7;
-    /* iOS System Gray 6 */
-    --card-bg: #ffffff;
-    --text-color: #1c1c1e;
-    --text-muted: #8e8e93;
-    --border-color: #d1d1d6;
-    --radius-sm: 8px;
-    --radius-md: 12px;
-    --radius-lg: 16px;
-    --radius-xl: 24px;
-    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --paper: #f4f1ea;
+    --surface: #fbfaf6;
+    --ink: #1d1b16;
+    --ink-2: #5b564b;
+    --line: #d9d3c4;
+    --accent: #b23f18;
+    --on-accent: #ffffff;
+    --accent-wash: color-mix(in srgb, var(--accent) 12%, var(--surface));
+    --check-a: #e6e1d5;
+    --check-b: #fbfaf6;
+    --bar: var(--ink);
+    --bar-ink: var(--paper);
+
+    --radius-control: 4px;
+    --radius-box: 8px;
+    /* System fonts only: a local-only tool shouldn't request third-party fonts. */
+    --font: system-ui, -apple-system, "Segoe UI", "Hiragino Sans", "Yu Gothic UI", Meiryo, "Malgun Gothic", sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    --paper: #1a1814;
+    --surface: #23201a;
+    --ink: #ece7dc;
+    --ink-2: #a9a193;
+    --line: #3b362d;
+    --accent: #e36a3f;
+    --on-accent: #1a1814;
+    --check-a: #2e2a23;
+    --check-b: #3a352d;
+    --bar: #3a352d;
+    --bar-ink: var(--ink);
+    color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
-    font-family: var(--font-family);
-    max-width: 1000px;
     margin: 0 auto;
-    padding: 20px;
-    background-color: var(--background-color);
-    color: var(--text-color);
-    line-height: 1.5;
-    padding-bottom: 120px;
-    /* Space for sticky footer */
+    max-width: 1120px;
+    padding: 32px 24px 120px;
+    background: var(--paper);
+    color: var(--ink);
+    font: 15px/1.5 var(--font);
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 2rem;
-    font-weight: 700;
+a {
+    color: inherit;
+    text-underline-offset: 3px;
 }
 
+h1,
+h2,
+h3,
 p {
-    text-align: center;
-    margin-bottom: 1rem;
-    color: var(--text-muted);
+    margin: 0;
 }
 
-/* Drop Zone */
-#dropZone {
-    border: 2px dashed #aeaeb2;
-    border-radius: var(--radius-xl);
-    width: 100%;
-    height: 180px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    margin: 20px 0 40px 0;
-    background-color: var(--card-bg);
-    transition: all 0.3s ease;
-    cursor: pointer;
-    font-weight: 600;
-    color: #8e8e93;
-    font-size: 1.1rem;
+button,
+select,
+input,
+label {
+    font: inherit;
+    color: inherit;
 }
 
-#dropZone:hover {
-    border-color: var(--primary-color);
-    background-color: #e4eaff;
-    color: var(--primary-color);
-}
-
-/* Options Panel */
-.options-container {
-    background: var(--card-bg);
-    padding: 24px;
-    border-radius: var(--radius-lg);
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-    margin-bottom: 30px;
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    gap: 16px;
-}
-
-.checkbox-container {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    cursor: pointer;
-    user-select: none;
-}
-
-.checkbox-container input[type="checkbox"] {
-    accent-color: var(--primary-color);
-    width: 20px;
-    height: 20px;
+button,
+select,
+summary,
+a[href],
+label[for],
+label:has(> input[type="checkbox"]),
+input[type="checkbox"],
+input[type="range"] {
     cursor: pointer;
 }
 
-.checkbox-container label {
-    cursor: pointer;
-    font-size: 0.95rem;
-    color: var(--text-color);
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
 }
 
-/* Gallery / Grid Layout (iPhone Style) */
-#pngGridControls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 15px;
-    padding: 0 10px;
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
 }
 
-#pngGrid {
-    display: grid;
-    /* Use CSS variable for efficient resizing without DOM reconstruction */
-    --grid-item-size: 130px;
-    /* Default matches approx 30% scale */
-    grid-template-columns: repeat(auto-fill, minmax(var(--grid-item-size), 1fr));
-    gap: 1px;
-    /* Tighter, more precise gap like native iOS Photos */
-    margin-bottom: 40px;
-    background-color: var(--card-bg);
-    /* Ensure contrast */
-    padding: 1px;
-    /* Optional border-like effect */
-    border-radius: var(--radius-sm);
+input[type="checkbox"],
+input[type="range"] {
+    accent-color: var(--accent);
 }
 
-.png-node {
-    position: relative;
-    background-color: #fff;
-    aspect-ratio: 1 / 1;
-    /* Perfect square */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
     overflow: hidden;
-    cursor: pointer;
-    transition: transform 0.2s;
-}
-
-.png-node img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    /* Fill the square */
-    transition: opacity 0.2s;
-}
-
-.png-node.checkerboard-bg img {
-    /* If checkerboard is desired, we might want 'contain' to see transparency? 
-       But 'iPhone style' implies 'cover'. User asked for checkerboard previously.
-       Let's stick to cover for aesthetics, but maybe add a toggle for 'fit' if needed later.
-       For now, object-fit: cover is the most "Library" look.
-    */
-    background-image: linear-gradient(45deg, #e5e5ea 25%, transparent 25%),
-        linear-gradient(-45deg, #e5e5ea 25%, transparent 25%),
-        linear-gradient(45deg, transparent 75%, #e5e5ea 75%),
-        linear-gradient(-45deg, transparent 75%, #e5e5ea 75%);
-    background-size: 8px 8px;
-    background-position: 0 0, 0 4px, 4px -4px, -4px 0px;
-}
-
-/* Selection State */
-.png-node.selected img {
-    opacity: 0.8;
-}
-
-.png-node.selected::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 3px solid var(--primary-color);
-    box-sizing: border-box;
-    z-index: 2;
-}
-
-/* Selection Checkmark Overlay */
-.selection-indicator {
-    position: absolute;
-    bottom: 6px;
-    right: 6px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    border: 2px solid rgba(255, 255, 255, 0.8);
-    background-color: rgba(0, 0, 0, 0.1);
-    z-index: 3;
-    transition: all 0.2s ease;
-    pointer-events: none;
-    /* Clicking the cell triggers it */
-}
-
-.png-node.selected .selection-indicator {
-    background-color: var(--primary-color);
-    border-color: var(--primary-color);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
-}
-
-.png-node.selected .selection-indicator::before {
-    content: '✓';
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    color: white;
-    font-size: 12px;
-    font-weight: bold;
-}
-
-/* Hide labels in grid view to act like iPhone library */
-.png-node-label {
-    display: none;
-}
-
-/* File Size Badge - Make it subtle or hide in gallery view? 
-   Let's keep it very minimal or maybe hide it for the clean look.
-   User asked for "iPhone library" look which has NO text overlays usually.
-   I'll hide it by default in this mode, or maybe show on hover.
-*/
-.png-node-size {
-    display: none;
-}
-
-/* List View (for non-image files) */
-.category h3 {
-    margin-top: 30px;
-    font-size: 1.2rem;
-    color: var(--text-color);
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 10px;
-    margin-bottom: 15px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-#fileList ul {
-    list-style: none;
-    padding: 0;
-}
-
-#fileList li {
-    background: var(--card-bg);
-    border-bottom: 1px solid var(--border-color);
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-}
-
-#fileList li:first-child {
-    border-top-left-radius: var(--radius-md);
-    border-top-right-radius: var(--radius-md);
-}
-
-#fileList li:last-child {
-    border-bottom-left-radius: var(--radius-md);
-    border-bottom-right-radius: var(--radius-md);
-    border-bottom: none;
-}
-
-.file-checkbox {
-    margin-right: 15px;
-    width: 20px;
-    height: 20px;
-    accent-color: var(--primary-color);
-}
-
-#fileList li a {
-    color: var(--text-color);
-    text-decoration: none;
-    flex-grow: 1;
+    clip-path: inset(50%);
     white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
 }
 
 /* Buttons */
 button {
-    background-color: #e5e5ea;
-    color: var(--primary-color);
-    border: none;
-    padding: 8px 16px;
-    border-radius: 18px;
+    min-height: 36px;
+    padding: 6px 14px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
     font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s;
 }
 
-button:hover {
-    background-color: #d1d1d6;
+button:not(:disabled):hover {
+    border-color: var(--ink-2);
 }
 
-.download-all button {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 12px 24px;
-    font-size: 1.1rem;
+button:not(:disabled):active {
+    background: var(--line);
 }
 
-.download-all button:hover {
-    background-color: var(--primary-hover);
+.text-button {
+    border-color: transparent;
+    background: none;
+    padding: 6px 8px;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
 }
 
-/* Sticky Selection Bar */
-#selectionBar {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translateX(-50%) translateY(150%);
-    background-color: rgba(28, 28, 30, 0.9);
-    /* Dark translucent */
-    backdrop-filter: blur(10px);
-    color: white;
-    padding: 16px 32px;
-    border-radius: 40px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+.text-button:not(:disabled):hover {
+    border-color: transparent;
+    text-decoration-color: currentColor;
+}
+
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 36px;
+    padding: 0;
+}
+
+.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+}
+
+.primary:not(:disabled):hover {
+    border-color: var(--ink);
+}
+
+.primary:not(:disabled):active {
+    background: color-mix(in srgb, var(--accent) 80%, var(--ink));
+}
+
+select {
+    min-height: 36px;
+    padding: 4px 8px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-control);
+    background: var(--surface);
+}
+
+/* Header */
+.masthead {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 24px;
+    text-align: center;
+    border-bottom: 2px solid var(--ink);
+}
+
+h1 {
+    font-size: 1.9rem;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+}
+
+.lede {
+    margin: 6px auto 0;
+    max-width: 56ch;
+    color: var(--ink-2);
+}
+
+.masthead-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px 16px;
+    flex-wrap: wrap;
+    color: var(--ink-2);
+}
+
+.masthead-links .text-button {
+    color: var(--ink-2);
+}
+
+.masthead-links .text-button[aria-pressed="true"] {
+    color: var(--ink);
+}
+
+main {
+    padding-top: 28px;
+}
+
+/* Drop zone */
+.drop-zone {
+    display: grid;
+    place-content: center;
+    gap: 4px;
+    min-height: 200px;
+    padding: 24px;
+    border: 2px dashed var(--ink-2);
+    border-radius: var(--radius-box);
+    background: var(--surface);
+    text-align: center;
+}
+
+.drop-zone.compact {
+    min-height: 0;
+    padding: 14px 20px;
+    border-width: 1px;
+}
+
+.drop-zone.compact .drop-hint {
+    display: none;
+}
+
+.drop-zone:hover,
+.drop-zone.dragging {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+}
+
+input[type="file"]:focus-visible+.drop-zone {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+.drop-title {
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.drop-zone.compact .drop-title {
+    font-size: 0.95rem;
+}
+
+.drop-hint {
+    color: var(--ink-2);
+}
+
+.status {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-box);
+    background: var(--surface);
+}
+
+.status[hidden] {
+    display: none;
+}
+
+.status.error {
+    border-color: var(--accent);
+    font-weight: 600;
+}
+
+.status progress {
+    flex: 1 1 200px;
+    accent-color: var(--accent);
+}
+
+/* Results */
+.package-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 16px;
+    margin: 32px 0 16px;
+}
+
+.package-summary h2 {
+    font-size: 1.35rem;
+    overflow-wrap: anywhere;
+}
+
+.package-stats {
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 28px;
+    padding: 12px 0;
+    border-block: 1px solid var(--line);
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.options label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+}
+
+.options input {
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.toolbar-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 16px;
+    margin-left: auto;
+}
+
+.inline-control {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-2);
+}
+
+/* Groups */
+.group {
+    margin-top: 32px;
+}
+
+.group-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--ink);
+}
+
+.group-head h3 {
+    margin-right: auto;
+    font-size: 1rem;
+}
+
+/* Extension groups read as the file type itself, so their heading is set like a path. */
+#fileList .group-head h3 {
+    font-family: var(--mono);
+}
+
+.group-count {
+    margin-left: 6px;
+    font-family: var(--font);
+    font-weight: 400;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+}
+
+.manifest {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 12px;
+    min-height: 40px;
+    padding: 0 4px;
+    border-bottom: 1px solid var(--line);
+    content-visibility: auto;
+    contain-intrinsic-size: auto 41px;
+}
+
+.row:has(input:checked) {
+    background: var(--accent-wash);
+}
+
+.row-check {
     display: flex;
     align-items: center;
-    gap: 20px;
-    z-index: 2000;
-    transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
-    width: fit-content;
-    min-width: 320px;
-    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+    padding: 8px 0;
+    user-select: none;
 }
 
-#selectionBar.visible {
-    transform: translateX(-50%) translateY(0);
+.row-check input {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin: 0;
+}
+
+.path {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--mono);
+    font-size: 0.86rem;
+}
+
+.dir {
+    color: var(--ink-2);
+}
+
+.name {
+    font-weight: 600;
+}
+
+.size {
+    font-family: var(--mono);
+    font-size: 0.86rem;
+    color: var(--ink-2);
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.row-actions {
+    display: flex;
+    gap: 4px;
+    justify-content: flex-end;
+}
+
+.empty {
+    margin-top: 32px;
+    color: var(--ink-2);
+}
+
+/* Gallery */
+.gallery {
+    --thumb: 130px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(var(--thumb), 1fr));
+    gap: 12px;
+    padding-top: 12px;
+    user-select: none;
+}
+
+.thumb {
+    display: grid;
+    gap: 2px;
+    min-height: 0;
+    padding: 4px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-box);
+    background: none;
+    text-align: left;
+    font-weight: 400;
+}
+
+.thumb:not(:disabled):hover {
+    border-color: var(--line);
+}
+
+.thumb[aria-pressed="true"] {
+    border-color: var(--accent);
+    background: var(--accent-wash);
+}
+
+.thumb-frame {
+    position: relative;
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: var(--radius-control);
+    background: var(--line);
+}
+
+.checkerboard .thumb-frame {
+    background: repeating-conic-gradient(var(--check-a) 0 25%, var(--check-b) 0 50%) 0 0 / 16px 16px;
+}
+
+.thumb-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* Selected thumbnails get a corner check so selection doesn't rely on the border color alone. */
+.thumb[aria-pressed="true"] .thumb-frame::after {
+    content: "";
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 20px;
+    height: 20px;
+    border-radius: var(--radius-control);
+    background: var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+
+.thumb-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.82rem;
+}
+
+.thumb-size {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    color: var(--ink-2);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Selection bar */
+.selection-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 20px;
+    z-index: 10;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 24px;
+    width: min(680px, calc(100% - 24px));
+    padding: 10px 10px 10px 20px;
+    transform: translateX(-50%);
+    border-radius: var(--radius-box);
+    background: var(--bar);
+    color: var(--bar-ink);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 0.25);
+}
+
+.selection-bar[hidden] {
+    display: none;
 }
 
 #selectionCount {
     font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
 
-#downloadSelectedBtn {
-    background-color: var(--primary-color);
-    color: white;
+.selection-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
-#clearSelectionBtn {
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
+.selection-bar .quiet {
+    background: transparent;
+    border-color: color-mix(in srgb, var(--bar-ink) 35%, transparent);
+    color: var(--bar-ink);
+}
+
+.selection-bar .quiet:not(:disabled):hover {
+    border-color: var(--bar-ink);
+}
+
+.selection-bar .quiet:not(:disabled):active {
+    background: color-mix(in srgb, var(--bar-ink) 15%, transparent);
+}
+
+.selection-bar .primary:not(:disabled):hover {
+    border-color: var(--bar-ink);
+}
+
+.selection-bar :focus-visible {
+    outline-color: var(--bar-ink);
+}
+
+/* FBX preview */
+.preview-dialog {
+    width: min(960px, calc(100% - 24px));
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-box);
+    background: var(--surface);
+    color: var(--ink);
+}
+
+.preview-dialog::backdrop {
+    background: rgb(0 0 0 / 0.55);
+}
+
+.preview-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 8px 8px 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.preview-head h2 {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font: 600 0.9rem var(--mono);
+}
+
+.preview-stage {
+    display: grid;
+    place-items: center;
+    height: min(70vh, 600px);
+    padding: 16px;
+    background: var(--paper);
+    color: var(--ink-2);
+    text-align: center;
+}
+
+.preview-stage canvas {
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+}
+
+.preview-stage:has(canvas) {
+    padding: 0;
+}
+
+.preview-note {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+    color: var(--ink-2);
+}
+
+.busy {
+    cursor: progress;
+}
+
+@media (pointer: coarse) {
+
+    button,
+    select,
+    .options label {
+        min-height: 44px;
+    }
+
+    .icon-button {
+        width: 44px;
+    }
+
+    .row {
+        min-height: 48px;
+    }
+}
+
+@media (max-width: 640px) {
+    body {
+        padding: 20px 14px 140px;
+    }
+
+    .toolbar-controls {
+        margin-left: 0;
+    }
+
+    .row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 0 8px;
+    }
+
+    .row .size {
+        grid-row: 2;
+        grid-column: 1;
+        text-align: left;
+        padding: 0 0 8px 30px;
+        margin-top: -6px;
+    }
+
+    .row-actions {
+        grid-row: 1 / span 2;
+        grid-column: 2;
+    }
+
+    .row .dir {
+        display: none;
+    }
+
+    .selection-bar {
+        padding: 10px;
+    }
 }
